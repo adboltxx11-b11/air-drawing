@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Draw Web Pro - Vortex Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="brandDot"></span>
+        <h1>Air Draw Web Pro</h1>
+      </div>
+
+      <div class="controls">
+        <button id="openWheelBtn" class="wheel-trigger" title="افتح دائرة الألوان">
+          <canvas id="colorWheel" width="44" height="44"></canvas>
+          <span>الألوان</span>
+        </button>
+
+        <div class="colors" id="colors">
+          <button class="color-btn active" data-color="#a855f7" style="--c:#a855f7" title="بربل"></button>
+          <button class="color-btn" data-color="#ff00b4" style="--c:#ff00b4" title="ماجنتا"></button>
+          <button class="color-btn" data-color="#ffffff" style="--c:#ffffff" title="أبيض"></button>
+          <button class="color-btn" data-color="#00ffff" style="--c:#00ffff" title="سماوي"></button>
+          <button class="color-btn" data-color="#ffd000" style="--c:#ffd000" title="أصفر"></button>
+          <button class="color-btn" data-color="#ff2e55" style="--c:#ff2e55" title="أحمر"></button>
+          <button class="color-btn" data-color="#00e676" style="--c:#00e676" title="أخضر"></button>
+        </div>
+
+        <label class="slider">
+          <span>السمك</span>
+          <input type="range" id="sizeRange" min="3" max="26" value="8" />
+        </label>
+
+        <label class="slider">
+          <span>السلاسة</span>
+          <input type="range" id="smoothRange" min="15" max="90" value="55" />
+        </label>
+
+        <label class="slider">
+          <span>تخفيف الإضاءة</span>
+          <input type="range" id="glareRange" min="0" max="80" value="35" />
+        </label>
+
+        <button id="autoDimBtn" class="btn ghost active-tool" title="تخفيف تلقائي عند الإضاءة العالية">Auto Glare</button>
+        <button id="eraserBtn" class="btn ghost">أستيكة</button>
+        <button id="clearBtn" class="btn ghost">مسح</button>
+        <button id="saveBtn" class="btn primary">حفظ PNG</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="processCanvas" class="hidden-canvas"></canvas>
+      <canvas id="cameraCanvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+
+      <div id="statusBadge" class="status paused">شغّل الكاميرا للبدء</div>
+      <div id="lightBadge" class="light-badge">الإضاءة: --</div>
+
+      <!-- نافذة دائرة الألوان الكبيرة في منتصف الشاشة -->
+      <div id="wheelModal" class="wheel-modal hidden" aria-hidden="true">
+        <div class="wheel-card">
+          <div class="wheel-header">
+            <h2>اختر اللون من الدائرة</h2>
+            <button id="closeWheelBtn" class="close-btn" title="إغلاق">✕</button>
+          </div>
+
+          <div class="wheel-stage">
+            <canvas id="bigColorWheel" width="320" height="320"></canvas>
+            <div id="wheelCursor" class="wheel-cursor"></div>
+          </div>
+
+          <div class="wheel-footer">
+            <div class="preview-group">
+              <span id="pickedPreview" class="picked-preview"></span>
+              <span id="pickedHex">#A855F7</span>
+            </div>
+            <div class="wheel-actions">
+              <input type="color" id="colorPicker" value="#a855f7" title="اختيار لون دقيق" />
+              <button id="confirmColorBtn" class="btn primary">تأكيد اللون</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="startOverlay" class="start-overlay">
+        <div class="card">
+          <h2>الرسم في الهواء بالكاميرا (نسخة سلسة)</h2>
+          <p>
+            • ارفع السبابة للرسم بحركة ناعمة (EMA Smoothing)<br />
+            • اقفل قبضة إيدك لإيقاف الرسم مؤقتاً<br />
+            • ارفع السبابة والوسطى للمسح<br />
+            • دوس على الدائرة فوق لفتح دائرة ألوان كبيرة في نص الشاشة
+          </p>
+          <button id="startBtn" class="btn primary lg">تشغيل الكاميرا</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
